@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商价格自动化采集与对比工具</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --primary:#e1251b; --secondary:#ff5000; --bg:#f4f5f7; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:#333; }
+  header { background:linear-gradient(90deg,#c20e0e,#e1251b); color:#fff; padding:28px 20px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; opacity:.9; font-size:14px; }
+  .wrap { max-width:1300px; margin:0 auto; padding:20px; }
+  .panel { background:var(--card); border-radius:10px; padding:20px; margin-bottom:20px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .form { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  .form label { font-size:13px; color:#666; display:block; margin-bottom:4px; }
+  .form input[type="text"] { width:320px; padding:10px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px; }
+  .form .checks { display:flex; gap:14px; align-items:center; padding:8px 0; }
+  .form button { padding:10px 22px; border:none; border-radius:6px; background:var(--primary); color:#fff; font-size:14px; cursor:pointer; }
+  .form button:hover { background:#b71c1c; }
+  .form button:disabled { opacity:.6; cursor:not-allowed; }
+  .summary { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+  .sum-card { flex:1; min-width:140px; background:#f8f9fa; border-radius:8px; padding:14px; text-align:center; }
+  .sum-card .num { font-size:24px; font-weight:700; color:var(--primary); }
+  .sum-card .label { font-size:12px; color:#666; margin-top:4px; }
+  .chart-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media (max-width:860px){ .chart-grid { grid-template-columns:1fr; } }
+  .chart-box { background:#fff; border:1px solid #eee; border-radius:8px; padding:12px; }
+  .chart-box canvas { max-height:280px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:10px 8px; border-bottom:1px solid #eee; text-align:left; vertical-align:middle; }
+  th { background:#fafafa; font-weight:600; }
+  tr:hover { background:#f8f9fa; }
+  a { color:#0066cc; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; margin-right:4px; color:#fff; }
+  .tag-high { background:#28a745; }
+  .tag-hot { background:#ff5000; }
+  .tag-low { background:#007bff; }
+  .tag-best { background:#6f42c1; }
+  .trend-canvas { width:120px; height:50px; }
+  .example { background:#fff7f7; border:1px dashed #f5c6cb; padding:14px; border-radius:8px; margin-bottom:12px; }
+  .example h3 { margin:0 0 8px; font-size:15px; color:#721c24; }
+  .example p { margin:0; font-size:13px; color:#856404; }
+  .loader { display:none; margin-left:8px; width:16px; height:16px; border:2px solid #fff; border-top-color:transparent; border-radius:50%; animation:spin .8s linear infinite; display:inline-block; vertical-align:middle; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .empty { text-align:center; color:#999; padding:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>电商价格自动化采集与对比工具</h1>
+  <p>支持京东、淘宝、拼多多多平台商品搜索、价格趋势与性价比推荐</p>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="example">
+      <h3>示例数据预览</h3>
+      <p>初始化示例：关键词 <strong>{{ example_keyword }}</strong>。下方表格与图表已加载对应模拟结果，可直接体验效果。</p>
+    </div>
+    <div class="form">
+      <div>
+        <label for="kw">搜索关键词</label>
+        <input type="text" id="kw" placeholder="例如：iPhone 15、无线耳机..." value="无线蓝牙耳机">
+      </div>
+      <div>
+        <label>选择平台</label>
+        <div class="checks">
+          <label><input type="checkbox" class="plat" value="jd" checked> 京东</label>
+          <label><input type="checkbox" class="plat" value="taobao" checked> 淘宝</label>
+          <label><input type="checkbox" class="plat" value="pdd" checked> 拼多多</label>
+        </div>
+      </div>
+      <div>
+        <button id="btnRun" onclick="runSearch()">
+          <span>开始采集</span><span class="loader" id="loader"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="resultPanel">
+    <h2 style="margin-top:0;font-size:18px;">采集结果</h2>
+    <div class="summary" id="summaryBox"></div>
+    <div class="chart-grid">
+      <div class="chart-box"><canvas id="barChart"></canvas></div>
+      <div class="chart-box"><canvas id="scatterChart"></canvas></div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th><th>平台</th><th>商品名称</th><th>价格</th><th>销量</th>
+            <th>评分</th><th>店铺</th><th>推荐标签</th><th>7日价格趋势</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const PLATFORM_COLORS = {jd:'#e1251b', taobao:'#ff5000', pdd:'#e02e24'};
+const TAG_CLASS = {'高性价比':'tag-high','热门推荐':'tag-hot','最低价':'tag-low','高评分店铺':'tag-best'};
+
+let barChartInst = null;
+let scatterChartInst = null;
+
+function renderSummary(sum){
+  const box = document.getElementById('summaryBox');
+  if(!sum || !sum.total){ box.innerHTML=''; return; }
+  box.innerHTML = `
+    <div class="sum-card"><div class="num">${sum.total}</div><div class="label">商品总数</div></div>
+    <div class="sum-card"><div class="num">¥${sum.min_price}</div><div class="label">最低价格</div></div>
+    <div class="sum-card"><div class="num">¥${sum.max_price}</div><div class="label">最高价格</div></div>
+    <div class="sum-card"><div class="num">¥${sum.avg_price}</div><div class="label">平均价格</div></div>
+  `;
+}
+
+function renderTable(items){
+  const tbody = document.getElementById('tbody');
+  if(!items.length){ tbody.innerHTML='<tr><td colspan="9" class="empty">暂无数据</td></tr>'; return; }
+  tbody.innerHTML = items.map((it, idx)=>{
+    const tags = (it.tags||[]).map(t=>`<span class="tag ${TAG_CLASS[t]||''}">${t}</span>`).join(' ');
+    const trendId = `trend_${idx}`;
+    setTimeout(()=>drawTrend(trendId, it.price_trend||[], it.platform), 0);
+    return `<tr>
+      <td>${idx+1}</td>
+      <td>${it.platform.toUpperCase()}</td>
+      <td><a href="${it.url}" target="_blank">${it.name}</a></td>
+      <td style="color:#e1251b;font-weight:bold;">¥${it.price}</td>
+      <td>${it.sales}</td>
+      <td>${it.shop_score||''}</td>
+      <td>${it.shop}</td>
+      <td>${tags}</td>
+      <td><canvas id="${trendId}" class="trend-canvas"></canvas></td>
+    </tr>`;
+  }).join('');
+}
+
+function drawTrend(id, trend, platform){
+  const ctx = document.getElementById(id);
+  if(!ctx || !trend.length) return;
+  new Chart(ctx, {
+    type:'line',
+    data:{
+      labels:trend.map(t=>t.date),
+      datasets:[{
+        data:trend.map(t=>t.price),
+        borderColor:PLATFORM_COLORS[platform]||'#666',
+        backgroundColor:(PLATFORM_COLORS[platform]||'#666')+'18',
+        fill:true,
+        pointRadius:2,
+        tension:0.3,
+        borderWidth:1.5
+      }]
+    },
+    options:{
+      plugins:{legend:{display:false},tooltip:{enabled:true,mode:'index',intersect:false}},
+      scales:{x:{display:false},y:{display:false}},
+      maintainAspectRatio:false
+    }
+  });
+}
+
+function renderCharts(items){
+  const barCtx = document.getElementById('barChart').getContext('2d');
+  const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+  if(barChartInst) barChartInst.destroy();
+  if(scatterChartInst) scatterChartInst.destroy();
+
+  const top = items.slice(0,15);
+  barChartInst = new Chart(barCtx, {
+    type:'bar',
+    data:{
+      labels: top.map(i=>i.name.substring(0,16)),
+      datasets:[{
+        label:'价格（元）',
+        data: top.map(i=>i.price),
+        backgroundColor: top.map(i=>PLATFORM_COLORS[i.platform]||'#666'),
+        borderRadius:4
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{title:{display:true,text:'商品价格对比（前15件，按价格从低到高）'}},
+      scales:{y:{beginAtZero:true}}
+    }
+  });
+
+  scatterChartInst = new Chart(scatterCtx, {
+    type:'scatter',
+    data:{
+      datasets: ['jd','taobao','pdd'].map(p=>{
+        const color = PLATFORM_COLORS[p];
+        return {
+          label: p.toUpperCase(),
+          data: items.filter(i=>i.platform===p).map(i=>({x:i.price,y:i.sales})),
+          backgroundColor: color+'80',
+          borderColor: color,
+          pointRadius:5
+        };
+      })
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{title:{display:true,text:'价格 vs 销量分布'}},
+      scales:{
+        x:{title:{display:true,text:'价格（元）'}},
+        y:{title:{display:true,text:'销量'}, type:'logarithmic'}
+      }
+    }
+  });
+}
+
+function renderAll(data){
+  renderSummary(data.summary);
+  renderTable(data.items);
+  renderCharts(data.items);
+}
+
+async function runSearch(){
+  const btn = document.getElementById('btnRun');
+  const loader = document.getElementById('loader');
+  const kw = document.getElementById('kw').value.trim();
+  if(!kw){ alert('请输入关键词'); return; }
+  const platforms = Array.from(document.querySelectorAll('.plat:checked')).map(c=>c.value);
+  if(!platforms.length){ alert('请至少选择一个平台'); return; }
+
+  btn.disabled = true;
+  loader.style.display = 'inline-block';
+  try{
+    const res = await fetch('/api/search', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({keyword:kw, platforms, pages:1})
+    });
+    const data = await res.json();
+    if(data.error){ alert(data.error); return; }
+    renderAll(data);
+  }catch(e){
+    alert('请求失败：' + e.message);
+  }finally{
+    btn.disabled = false;
+    loader.style.display = 'none';
+  }
+}
+
+// 初始化示例数据
+(function(){
+  try{
+    const exampleItems = JSON.parse({{ example_items | tojson }});
+    const exampleSummary = JSON.parse({{ example_summary | tojson }});
+    renderAll({items:exampleItems, summary:exampleSummary});
+  }catch(e){ console.error(e); }
+})();
+</script>
+</body>
+</html>

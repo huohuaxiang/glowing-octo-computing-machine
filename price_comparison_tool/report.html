@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>价格对比报告 - 无线蓝牙耳机</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;}
+  .container{max-width:1400px;margin:0 auto;background:#fff;border-radius:8px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+  h1{margin-top:0;font-size:24px;}
+  .summary{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+  .summary-card{flex:1;min-width:140px;background:#f8f9fa;border-radius:6px;padding:12px 16px;text-align:center;}
+  .summary-card .num{font-size:22px;font-weight:700;color:#e1251b;}
+  .summary-card .label{font-size:12px;color:#666;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle;}
+  th{background:#fafafa;font-weight:600;color:#333;}
+  tr:hover{background:#f8f9fa;}
+  a{color:#0066cc;text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .chart-wrap{height:320px;margin-bottom:24px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>「无线蓝牙耳机」价格对比报告</h1>
+  <div class="summary">
+    <div class="summary-card"><div class="num">24</div><div class="label">商品总数</div></div>
+    <div class="summary-card"><div class="num">¥77.27</div><div class="label">最低价格</div></div>
+    <div class="summary-card"><div class="num">¥789.45</div><div class="label">最高价格</div></div>
+    <div class="summary-card"><div class="num">¥377.03</div><div class="label">平均价格</div></div>
+  </div>
+  <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+  <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+  <table>
+    <thead>
+      <tr>
+        <th>序号</th><th>平台</th><th>商品名称</th><th>价格</th><th>销量</th><th>店铺评分</th><th>店铺</th><th>推荐标签</th><th>7日价格趋势</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+            <tr>
+              <td>1</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=55629022032" target="_blank">百亿补贴 智能 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥77.27</td>
+              <td>11175</td>
+              <td>4.1</td>
+              <td>拼单专营店</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#007bff;color:#fff;">最低价</span></td>
+              <td><canvas id="trend_1" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_1').getContext('2d');
+              var trend = [{"date": "06-30", "price": 78.71}, {"date": "07-01", "price": 74.93}, {"date": "07-02", "price": 79.59}, {"date": "07-03", "price": 75.78}, {"date": "07-04", "price": 75.48}, {"date": "07-05", "price": 78.08}, {"date": "07-06", "price": 81.12}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>2</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=38877354064" target="_blank">拼单特惠 专业版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥79.48</td>
+              <td>14776</td>
+              <td>4.0</td>
+              <td>拼多多旗舰店</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#28a745;color:#fff;">高性价比</span></td>
+              <td><canvas id="trend_2" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_2').getContext('2d');
+              var trend = [{"date": "06-30", "price": 82.78}, {"date": "07-01", "price": 78.15}, {"date": "07-02", "price": 77.15}, {"date": "07-03", "price": 80.99}, {"date": "07-04", "price": 77.4}, {"date": "07-05", "price": 79.41}, {"date": "07-06", "price": 81.83}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>3</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=77192612534" target="_blank">百亿补贴 专业版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥94.78</td>
+              <td>8992</td>
+              <td>4.4</td>
+              <td>拼多多旗舰店</td>
+              <td></td>
+              <td><canvas id="trend_3" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_3').getContext('2d');
+              var trend = [{"date": "06-30", "price": 96.08}, {"date": "07-01", "price": 97.89}, {"date": "07-02", "price": 96.61}, {"date": "07-03", "price": 97.4}, {"date": "07-04", "price": 96.02}, {"date": "07-05", "price": 91.78}, {"date": "07-06", "price": 92.28}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>4</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=59727367105" target="_blank">拼单特惠 专业版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥100.34</td>
+              <td>9319</td>
+              <td>4.1</td>
+              <td>百亿补贴官方</td>
+              <td></td>
+              <td><canvas id="trend_4" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_4').getContext('2d');
+              var trend = [{"date": "06-30", "price": 96.24}, {"date": "07-01", "price": 103.89}, {"date": "07-02", "price": 96.3}, {"date": "07-03", "price": 103.39}, {"date": "07-04", "price": 98.02}, {"date": "07-05", "price": 95.68}, {"date": "07-06", "price": 102.14}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>5</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=96509564539" target="_blank">拼多多精选 原装 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥107.02</td>
+              <td>23341</td>
+              <td>4.4</td>
+              <td>品牌百亿补贴店</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#28a745;color:#fff;">高性价比</span></td>
+              <td><canvas id="trend_5" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_5').getContext('2d');
+              var trend = [{"date": "06-30", "price": 104.96}, {"date": "07-01", "price": 107.98}, {"date": "07-02", "price": 111.08}, {"date": "07-03", "price": 110.43}, {"date": "07-04", "price": 105.01}, {"date": "07-05", "price": 106.24}, {"date": "07-06", "price": 107.17}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>6</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=14929691534" target="_blank">厂家直销 旗舰版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥115.35</td>
+              <td>33470</td>
+              <td>4.1</td>
+              <td>百亿补贴官方</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#28a745;color:#fff;">高性价比</span></td>
+              <td><canvas id="trend_6" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_6').getContext('2d');
+              var trend = [{"date": "06-30", "price": 112.61}, {"date": "07-01", "price": 113.77}, {"date": "07-02", "price": 118.36}, {"date": "07-03", "price": 115.93}, {"date": "07-04", "price": 119.79}, {"date": "07-05", "price": 111.02}, {"date": "07-06", "price": 113.85}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>7</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=96092096717" target="_blank">百亿补贴 智能 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥125.78</td>
+              <td>33286</td>
+              <td>4.4</td>
+              <td>百亿补贴官方</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#28a745;color:#fff;">高性价比</span></td>
+              <td><canvas id="trend_7" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_7').getContext('2d');
+              var trend = [{"date": "06-30", "price": 130.66}, {"date": "07-01", "price": 124.79}, {"date": "07-02", "price": 124.82}, {"date": "07-03", "price": 120.49}, {"date": "07-04", "price": 125.8}, {"date": "07-05", "price": 131.77}, {"date": "07-06", "price": 122.15}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>8</td>
+              <td>PDD</td>
+              <td><a href="https://mobile.yangkeduo.com/goods.html?goods_id=92961203382" target="_blank">拼多多精选 旗舰版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥127.71</td>
+              <td>36798</td>
+              <td>4.5</td>
+              <td>拼单专营店</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#28a745;color:#fff;">高性价比</span> <span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#ff5000;color:#fff;">热门推荐</span></td>
+              <td><canvas id="trend_8" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_8').getContext('2d');
+              var trend = [{"date": "06-30", "price": 122.44}, {"date": "07-01", "price": 125.59}, {"date": "07-02", "price": 133.64}, {"date": "07-03", "price": 132.7}, {"date": "07-04", "price": 130.96}, {"date": "07-05", "price": 130.41}, {"date": "07-06", "price": 133.3}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e02e24',
+                      backgroundColor:'#e02e2420',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>9</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=75151560273" target="_blank">天猫超市 标准版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥297.56</td>
+              <td>5372</td>
+              <td>4.5</td>
+              <td>天猫官方旗舰店</td>
+              <td></td>
+              <td><canvas id="trend_9" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_9').getContext('2d');
+              var trend = [{"date": "06-30", "price": 299.42}, {"date": "07-01", "price": 289.12}, {"date": "07-02", "price": 295.67}, {"date": "07-03", "price": 308.72}, {"date": "07-04", "price": 288.19}, {"date": "07-05", "price": 290.18}, {"date": "07-06", "price": 299.89}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>10</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=75991194048" target="_blank">天猫超市 标准版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥323.5</td>
+              <td>14859</td>
+              <td>4.3</td>
+              <td>天猫国际</td>
+              <td></td>
+              <td><canvas id="trend_10" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_10').getContext('2d');
+              var trend = [{"date": "06-30", "price": 321.63}, {"date": "07-01", "price": 333.99}, {"date": "07-02", "price": 338.73}, {"date": "07-03", "price": 327.84}, {"date": "07-04", "price": 335.21}, {"date": "07-05", "price": 337.9}, {"date": "07-06", "price": 329.96}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>11</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=71320976573" target="_blank">聚划算 原装 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥349.82</td>
+              <td>4054</td>
+              <td>4.7</td>
+              <td>企业店铺</td>
+              <td></td>
+              <td><canvas id="trend_11" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_11').getContext('2d');
+              var trend = [{"date": "06-30", "price": 361.34}, {"date": "07-01", "price": 357.73}, {"date": "07-02", "price": 334.53}, {"date": "07-03", "price": 350.75}, {"date": "07-04", "price": 335.22}, {"date": "07-05", "price": 359.77}, {"date": "07-06", "price": 352.35}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>12</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=44557855053" target="_blank">淘工厂 智能 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥372.72</td>
+              <td>7245</td>
+              <td>4.6</td>
+              <td>天猫国际</td>
+              <td></td>
+              <td><canvas id="trend_12" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_12').getContext('2d');
+              var trend = [{"date": "06-30", "price": 361.66}, {"date": "07-01", "price": 385.58}, {"date": "07-02", "price": 373.14}, {"date": "07-03", "price": 370.08}, {"date": "07-04", "price": 378.08}, {"date": "07-05", "price": 375.1}, {"date": "07-06", "price": 385.47}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>13</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=52838995290" target="_blank">淘工厂 超薄 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥389.26</td>
+              <td>12045</td>
+              <td>4.2</td>
+              <td>天猫超市</td>
+              <td></td>
+              <td><canvas id="trend_13" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_13').getContext('2d');
+              var trend = [{"date": "06-30", "price": 403.73}, {"date": "07-01", "price": 376.01}, {"date": "07-02", "price": 389.62}, {"date": "07-03", "price": 400.9}, {"date": "07-04", "price": 385.06}, {"date": "07-05", "price": 378.07}, {"date": "07-06", "price": 408.07}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>14</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=12394570818" target="_blank">天猫超市 静音 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥447.29</td>
+              <td>20513</td>
+              <td>4.8</td>
+              <td>企业店铺</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#6f42c1;color:#fff;">高评分店铺</span></td>
+              <td><canvas id="trend_14" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_14').getContext('2d');
+              var trend = [{"date": "06-30", "price": 444.91}, {"date": "07-01", "price": 443.35}, {"date": "07-02", "price": 461.4}, {"date": "07-03", "price": 439.22}, {"date": "07-04", "price": 447.38}, {"date": "07-05", "price": 432.44}, {"date": "07-06", "price": 427.96}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>15</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/40172269797.html" target="_blank">京东自营 青春版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥469.47</td>
+              <td>3593</td>
+              <td>4.7</td>
+              <td>京东自营旗舰店</td>
+              <td></td>
+              <td><canvas id="trend_15" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_15').getContext('2d');
+              var trend = [{"date": "06-30", "price": 492.39}, {"date": "07-01", "price": 453.87}, {"date": "07-02", "price": 453.36}, {"date": "07-03", "price": 487.4}, {"date": "07-04", "price": 461.55}, {"date": "07-05", "price": 472.22}, {"date": "07-06", "price": 451.5}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>16</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=69239445214" target="_blank">淘宝精选 高清 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥477.77</td>
+              <td>16781</td>
+              <td>4.8</td>
+              <td>天猫超市</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#6f42c1;color:#fff;">高评分店铺</span></td>
+              <td><canvas id="trend_16" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_16').getContext('2d');
+              var trend = [{"date": "06-30", "price": 496.36}, {"date": "07-01", "price": 476.4}, {"date": "07-02", "price": 474.69}, {"date": "07-03", "price": 485.1}, {"date": "07-04", "price": 478.32}, {"date": "07-05", "price": 460.03}, {"date": "07-06", "price": 482.0}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>17</td>
+              <td>TAOBAO</td>
+              <td><a href="https://item.taobao.com/item.htm?id=47106476166" target="_blank">淘宝精选 正品 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥481.16</td>
+              <td>23499</td>
+              <td>4.8</td>
+              <td>天猫超市</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#6f42c1;color:#fff;">高评分店铺</span></td>
+              <td><canvas id="trend_17" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_17').getContext('2d');
+              var trend = [{"date": "06-30", "price": 500.8}, {"date": "07-01", "price": 460.91}, {"date": "07-02", "price": 488.47}, {"date": "07-03", "price": 466.53}, {"date": "07-04", "price": 478.28}, {"date": "07-05", "price": 477.17}, {"date": "07-06", "price": 470.02}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#ff5000',
+                      backgroundColor:'#ff500020',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>18</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/44727787299.html" target="_blank">京东国际 智能 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥505.72</td>
+              <td>15015</td>
+              <td>4.6</td>
+              <td>京东数码专营店</td>
+              <td></td>
+              <td><canvas id="trend_18" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_18').getContext('2d');
+              var trend = [{"date": "06-30", "price": 498.9}, {"date": "07-01", "price": 490.96}, {"date": "07-02", "price": 528.53}, {"date": "07-03", "price": 495.88}, {"date": "07-04", "price": 530.09}, {"date": "07-05", "price": 507.59}, {"date": "07-06", "price": 506.49}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>19</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/50680202444.html" target="_blank">京东京造 原装 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥561.43</td>
+              <td>16131</td>
+              <td>4.5</td>
+              <td>京东自营旗舰店</td>
+              <td></td>
+              <td><canvas id="trend_19" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_19').getContext('2d');
+              var trend = [{"date": "06-30", "price": 534.64}, {"date": "07-01", "price": 579.56}, {"date": "07-02", "price": 543.0}, {"date": "07-03", "price": 568.4}, {"date": "07-04", "price": 540.43}, {"date": "07-05", "price": 560.6}, {"date": "07-06", "price": 586.0}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>20</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/72129094429.html" target="_blank">京东超市 迷你 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥573.28</td>
+              <td>7043</td>
+              <td>4.2</td>
+              <td>京东国际自营</td>
+              <td></td>
+              <td><canvas id="trend_20" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_20').getContext('2d');
+              var trend = [{"date": "06-30", "price": 598.7}, {"date": "07-01", "price": 599.84}, {"date": "07-02", "price": 580.17}, {"date": "07-03", "price": 556.38}, {"date": "07-04", "price": 553.46}, {"date": "07-05", "price": 597.42}, {"date": "07-06", "price": 591.83}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>21</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/94918922303.html" target="_blank">京东自营 5G版 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥691.13</td>
+              <td>6308</td>
+              <td>4.9</td>
+              <td>京东自营旗舰店</td>
+              <td><span style="padding:2px 6px;border-radius:4px;font-size:12px;margin-right:4px;background:#6f42c1;color:#fff;">高评分店铺</span></td>
+              <td><canvas id="trend_21" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_21').getContext('2d');
+              var trend = [{"date": "06-30", "price": 709.53}, {"date": "07-01", "price": 675.76}, {"date": "07-02", "price": 706.99}, {"date": "07-03", "price": 702.49}, {"date": "07-04", "price": 689.52}, {"date": "07-05", "price": 664.17}, {"date": "07-06", "price": 697.45}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>22</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/98120917035.html" target="_blank">京东超市 超薄 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥715.68</td>
+              <td>13884</td>
+              <td>4.5</td>
+              <td>京东超市</td>
+              <td></td>
+              <td><canvas id="trend_22" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_22').getContext('2d');
+              var trend = [{"date": "06-30", "price": 741.49}, {"date": "07-01", "price": 749.39}, {"date": "07-02", "price": 682.38}, {"date": "07-03", "price": 737.01}, {"date": "07-04", "price": 742.33}, {"date": "07-05", "price": 726.36}, {"date": "07-06", "price": 704.85}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>23</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/49939060475.html" target="_blank">京东国际 高清 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥775.81</td>
+              <td>17320</td>
+              <td>4.5</td>
+              <td>京东自营旗舰店</td>
+              <td></td>
+              <td><canvas id="trend_23" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_23').getContext('2d');
+              var trend = [{"date": "06-30", "price": 754.63}, {"date": "07-01", "price": 756.05}, {"date": "07-02", "price": 748.13}, {"date": "07-03", "price": 796.23}, {"date": "07-04", "price": 803.8}, {"date": "07-05", "price": 752.95}, {"date": "07-06", "price": 782.78}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+
+            <tr>
+              <td>24</td>
+              <td>JD</td>
+              <td><a href="https://item.jd.com/23422930851.html" target="_blank">京东国际 新款 无线蓝牙耳机</a></td>
+              <td style="color:#e1251b;font-weight:bold;">¥789.45</td>
+              <td>14268</td>
+              <td>4.4</td>
+              <td>京东超市</td>
+              <td></td>
+              <td><canvas id="trend_24" height="60"></canvas></td>
+            </tr>
+            <script>
+            (function(){
+              var ctx = document.getElementById('trend_24').getContext('2d');
+              var trend = [{"date": "06-30", "price": 812.26}, {"date": "07-01", "price": 782.55}, {"date": "07-02", "price": 769.49}, {"date": "07-03", "price": 771.79}, {"date": "07-04", "price": 761.24}, {"date": "07-05", "price": 824.94}, {"date": "07-06", "price": 828.64}];
+              if(trend.length){
+                new Chart(ctx,{
+                  type:'line',
+                  data:{
+                    labels:trend.map(function(t){return t.date;}),
+                    datasets:[{
+                      data:trend.map(function(t){return t.price;}),
+                      borderColor:'#e1251b',
+                      backgroundColor:'#e1251b20',
+                      fill:true,
+                      pointRadius:2,
+                      tension:0.3
+                    }]
+                  },
+                  options:{
+                    plugins:{legend:{display:false},tooltip:{enabled:false}},
+                    scales:{x:{display:false},y:{display:false}},
+                    maintainAspectRatio:false
+                  }
+                });
+              }
+            })();
+            </script>
+            
+    </tbody>
+  </table>
+</div>
+<script>
+var items = [{"name": "百亿补贴 智能 无线蓝牙耳机", "price": 77.27, "sales": 11175, "shop": "拼单专营店", "shop_score": 4.1, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=55629022032", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 78.71}, {"date": "07-01", "price": 74.93}, {"date": "07-02", "price": 79.59}, {"date": "07-03", "price": 75.78}, {"date": "07-04", "price": 75.48}, {"date": "07-05", "price": 78.08}, {"date": "07-06", "price": 81.12}], "value_score": 0.785, "tags": ["最低价"]}, {"name": "拼单特惠 专业版 无线蓝牙耳机", "price": 79.48, "sales": 14776, "shop": "拼多多旗舰店", "shop_score": 4.0, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=38877354064", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 82.78}, {"date": "07-01", "price": 78.15}, {"date": "07-02", "price": 77.15}, {"date": "07-03", "price": 80.99}, {"date": "07-04", "price": 77.4}, {"date": "07-05", "price": 79.41}, {"date": "07-06", "price": 81.83}], "value_score": 0.803, "tags": ["高性价比"]}, {"name": "百亿补贴 专业版 无线蓝牙耳机", "price": 94.78, "sales": 8992, "shop": "拼多多旗舰店", "shop_score": 4.4, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=77192612534", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 96.08}, {"date": "07-01", "price": 97.89}, {"date": "07-02", "price": 96.61}, {"date": "07-03", "price": 97.4}, {"date": "07-04", "price": 96.02}, {"date": "07-05", "price": 91.78}, {"date": "07-06", "price": 92.28}], "value_score": 0.773, "tags": []}, {"name": "拼单特惠 专业版 无线蓝牙耳机", "price": 100.34, "sales": 9319, "shop": "百亿补贴官方", "shop_score": 4.1, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=59727367105", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 96.24}, {"date": "07-01", "price": 103.89}, {"date": "07-02", "price": 96.3}, {"date": "07-03", "price": 103.39}, {"date": "07-04", "price": 98.02}, {"date": "07-05", "price": 95.68}, {"date": "07-06", "price": 102.14}], "value_score": 0.756, "tags": []}, {"name": "拼多多精选 原装 无线蓝牙耳机", "price": 107.02, "sales": 23341, "shop": "品牌百亿补贴店", "shop_score": 4.4, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=96509564539", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 104.96}, {"date": "07-01", "price": 107.98}, {"date": "07-02", "price": 111.08}, {"date": "07-03", "price": 110.43}, {"date": "07-04", "price": 105.01}, {"date": "07-05", "price": 106.24}, {"date": "07-06", "price": 107.17}], "value_score": 0.862, "tags": ["高性价比"]}, {"name": "厂家直销 旗舰版 无线蓝牙耳机", "price": 115.35, "sales": 33470, "shop": "百亿补贴官方", "shop_score": 4.1, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=14929691534", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 112.61}, {"date": "07-01", "price": 113.77}, {"date": "07-02", "price": 118.36}, {"date": "07-03", "price": 115.93}, {"date": "07-04", "price": 119.79}, {"date": "07-05", "price": 111.02}, {"date": "07-06", "price": 113.85}], "value_score": 0.91, "tags": ["高性价比"]}, {"name": "百亿补贴 智能 无线蓝牙耳机", "price": 125.78, "sales": 33286, "shop": "百亿补贴官方", "shop_score": 4.4, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=96092096717", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 130.66}, {"date": "07-01", "price": 124.79}, {"date": "07-02", "price": 124.82}, {"date": "07-03", "price": 120.49}, {"date": "07-04", "price": 125.8}, {"date": "07-05", "price": 131.77}, {"date": "07-06", "price": 122.15}], "value_score": 0.917, "tags": ["高性价比"]}, {"name": "拼多多精选 旗舰版 无线蓝牙耳机", "price": 127.71, "sales": 36798, "shop": "拼单专营店", "shop_score": 4.5, "url": "https://mobile.yangkeduo.com/goods.html?goods_id=92961203382", "platform": "pdd", "image": "", "price_trend": [{"date": "06-30", "price": 122.44}, {"date": "07-01", "price": 125.59}, {"date": "07-02", "price": 133.64}, {"date": "07-03", "price": 132.7}, {"date": "07-04", "price": 130.96}, {"date": "07-05", "price": 130.41}, {"date": "07-06", "price": 133.3}], "value_score": 0.944, "tags": ["高性价比", "热门推荐"]}, {"name": "天猫超市 标准版 无线蓝牙耳机", "price": 297.56, "sales": 5372, "shop": "天猫官方旗舰店", "shop_score": 4.5, "url": "https://item.taobao.com/item.htm?id=75151560273", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 299.42}, {"date": "07-01", "price": 289.12}, {"date": "07-02", "price": 295.67}, {"date": "07-03", "price": 308.72}, {"date": "07-04", "price": 288.19}, {"date": "07-05", "price": 290.18}, {"date": "07-06", "price": 299.89}], "value_score": 0.611, "tags": []}, {"name": "天猫超市 标准版 无线蓝牙耳机", "price": 323.5, "sales": 14859, "shop": "天猫国际", "shop_score": 4.3, "url": "https://item.taobao.com/item.htm?id=75991194048", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 321.63}, {"date": "07-01", "price": 333.99}, {"date": "07-02", "price": 338.73}, {"date": "07-03", "price": 327.84}, {"date": "07-04", "price": 335.21}, {"date": "07-05", "price": 337.9}, {"date": "07-06", "price": 329.96}], "value_score": 0.647, "tags": []}, {"name": "聚划算 原装 无线蓝牙耳机", "price": 349.82, "sales": 4054, "shop": "企业店铺", "shop_score": 4.7, "url": "https://item.taobao.com/item.htm?id=71320976573", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 361.34}, {"date": "07-01", "price": 357.73}, {"date": "07-02", "price": 334.53}, {"date": "07-03", "price": 350.75}, {"date": "07-04", "price": 335.22}, {"date": "07-05", "price": 359.77}, {"date": "07-06", "price": 352.35}], "value_score": 0.576, "tags": []}, {"name": "淘工厂 智能 无线蓝牙耳机", "price": 372.72, "sales": 7245, "shop": "天猫国际", "shop_score": 4.6, "url": "https://item.taobao.com/item.htm?id=44557855053", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 361.66}, {"date": "07-01", "price": 385.58}, {"date": "07-02", "price": 373.14}, {"date": "07-03", "price": 370.08}, {"date": "07-04", "price": 378.08}, {"date": "07-05", "price": 375.1}, {"date": "07-06", "price": 385.47}], "value_score": 0.576, "tags": []}, {"name": "淘工厂 超薄 无线蓝牙耳机", "price": 389.26, "sales": 12045, "shop": "天猫超市", "shop_score": 4.2, "url": "https://item.taobao.com/item.htm?id=52838995290", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 403.73}, {"date": "07-01", "price": 376.01}, {"date": "07-02", "price": 389.62}, {"date": "07-03", "price": 400.9}, {"date": "07-04", "price": 385.06}, {"date": "07-05", "price": 378.07}, {"date": "07-06", "price": 408.07}], "value_score": 0.577, "tags": []}, {"name": "天猫超市 静音 无线蓝牙耳机", "price": 447.29, "sales": 20513, "shop": "企业店铺", "shop_score": 4.8, "url": "https://item.taobao.com/item.htm?id=12394570818", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 444.91}, {"date": "07-01", "price": 443.35}, {"date": "07-02", "price": 461.4}, {"date": "07-03", "price": 439.22}, {"date": "07-04", "price": 447.38}, {"date": "07-05", "price": 432.44}, {"date": "07-06", "price": 427.96}], "value_score": 0.624, "tags": ["高评分店铺"]}, {"name": "京东自营 青春版 无线蓝牙耳机", "price": 469.47, "sales": 3593, "shop": "京东自营旗舰店", "shop_score": 4.7, "url": "https://item.jd.com/40172269797.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 492.39}, {"date": "07-01", "price": 453.87}, {"date": "07-02", "price": 453.36}, {"date": "07-03", "price": 487.4}, {"date": "07-04", "price": 461.55}, {"date": "07-05", "price": 472.22}, {"date": "07-06", "price": 451.5}], "value_score": 0.489, "tags": []}, {"name": "淘宝精选 高清 无线蓝牙耳机", "price": 477.77, "sales": 16781, "shop": "天猫超市", "shop_score": 4.8, "url": "https://item.taobao.com/item.htm?id=69239445214", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 496.36}, {"date": "07-01", "price": 476.4}, {"date": "07-02", "price": 474.69}, {"date": "07-03", "price": 485.1}, {"date": "07-04", "price": 478.32}, {"date": "07-05", "price": 460.03}, {"date": "07-06", "price": 482.0}], "value_score": 0.578, "tags": ["高评分店铺"]}, {"name": "淘宝精选 正品 无线蓝牙耳机", "price": 481.16, "sales": 23499, "shop": "天猫超市", "shop_score": 4.8, "url": "https://item.taobao.com/item.htm?id=47106476166", "platform": "taobao", "image": "", "price_trend": [{"date": "06-30", "price": 500.8}, {"date": "07-01", "price": 460.91}, {"date": "07-02", "price": 488.47}, {"date": "07-03", "price": 466.53}, {"date": "07-04", "price": 478.28}, {"date": "07-05", "price": 477.17}, {"date": "07-06", "price": 470.02}], "value_score": 0.621, "tags": ["高评分店铺"]}, {"name": "京东国际 智能 无线蓝牙耳机", "price": 505.72, "sales": 15015, "shop": "京东数码专营店", "shop_score": 4.6, "url": "https://item.jd.com/44727787299.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 498.9}, {"date": "07-01", "price": 490.96}, {"date": "07-02", "price": 528.53}, {"date": "07-03", "price": 495.88}, {"date": "07-04", "price": 530.09}, {"date": "07-05", "price": 507.59}, {"date": "07-06", "price": 506.49}], "value_score": 0.536, "tags": []}, {"name": "京东京造 原装 无线蓝牙耳机", "price": 561.43, "sales": 16131, "shop": "京东自营旗舰店", "shop_score": 4.5, "url": "https://item.jd.com/50680202444.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 534.64}, {"date": "07-01", "price": 579.56}, {"date": "07-02", "price": 543.0}, {"date": "07-03", "price": 568.4}, {"date": "07-04", "price": 540.43}, {"date": "07-05", "price": 560.6}, {"date": "07-06", "price": 586.0}], "value_score": 0.499, "tags": []}, {"name": "京东超市 迷你 无线蓝牙耳机", "price": 573.28, "sales": 7043, "shop": "京东国际自营", "shop_score": 4.2, "url": "https://item.jd.com/72129094429.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 598.7}, {"date": "07-01", "price": 599.84}, {"date": "07-02", "price": 580.17}, {"date": "07-03", "price": 556.38}, {"date": "07-04", "price": 553.46}, {"date": "07-05", "price": 597.42}, {"date": "07-06", "price": 591.83}], "value_score": 0.414, "tags": []}, {"name": "京东自营 5G版 无线蓝牙耳机", "price": 691.13, "sales": 6308, "shop": "京东自营旗舰店", "shop_score": 4.9, "url": "https://item.jd.com/94918922303.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 709.53}, {"date": "07-01", "price": 675.76}, {"date": "07-02", "price": 706.99}, {"date": "07-03", "price": 702.49}, {"date": "07-04", "price": 689.52}, {"date": "07-05", "price": 664.17}, {"date": "07-06", "price": 697.45}], "value_score": 0.362, "tags": ["高评分店铺"]}, {"name": "京东超市 超薄 无线蓝牙耳机", "price": 715.68, "sales": 13884, "shop": "京东超市", "shop_score": 4.5, "url": "https://item.jd.com/98120917035.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 741.49}, {"date": "07-01", "price": 749.39}, {"date": "07-02", "price": 682.38}, {"date": "07-03", "price": 737.01}, {"date": "07-04", "price": 742.33}, {"date": "07-05", "price": 726.36}, {"date": "07-06", "price": 704.85}], "value_score": 0.376, "tags": []}, {"name": "京东国际 高清 无线蓝牙耳机", "price": 775.81, "sales": 17320, "shop": "京东自营旗舰店", "shop_score": 4.5, "url": "https://item.jd.com/49939060475.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 754.63}, {"date": "07-01", "price": 756.05}, {"date": "07-02", "price": 748.13}, {"date": "07-03", "price": 796.23}, {"date": "07-04", "price": 803.8}, {"date": "07-05", "price": 752.95}, {"date": "07-06", "price": 782.78}], "value_score": 0.357, "tags": []}, {"name": "京东国际 新款 无线蓝牙耳机", "price": 789.45, "sales": 14268, "shop": "京东超市", "shop_score": 4.4, "url": "https://item.jd.com/23422930851.html", "platform": "jd", "image": "", "price_trend": [{"date": "06-30", "price": 812.26}, {"date": "07-01", "price": 782.55}, {"date": "07-02", "price": 769.49}, {"date": "07-03", "price": 771.79}, {"date": "07-04", "price": 761.24}, {"date": "07-05", "price": 824.94}, {"date": "07-06", "price": 828.64}], "value_score": 0.321, "tags": []}];
+var platforms = {};
+items.forEach(function(i){ platforms[i.platform] = (platforms[i.platform]||0)+1; });
+
+// 柱状图：各平台价格对比 TOP 15
+var barCtx = document.getElementById('barChart').getContext('2d');
+var topItems = items.slice(0,15);
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: topItems.map(function(i){ return i.name.substring(0,18); }),
+    datasets: [{
+      label: '价格（元）',
+      data: topItems.map(function(i){ return i.price; }),
+      backgroundColor: topItems.map(function(i){
+        return {jd:'#e1251b',taobao:'#ff5000',pdd:'#e02e24'}[i.platform] || '#666';
+      }),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { title: { display: true, text: '商品价格对比（前15件）' } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+// 散点图：价格 vs 销量
+var scatterCtx = document.getElementById('scatterChart').getContext('2d');
+new Chart(scatterCtx, {
+  type: 'scatter',
+  data: {
+    datasets: ['jd','taobao','pdd'].map(function(p){
+      var color = {jd:'#e1251b',taobao:'#ff5000',pdd:'#e02e24'}[p];
+      return {
+        label: p.toUpperCase(),
+        data: items.filter(function(i){return i.platform===p;}).map(function(i){
+          return {x:i.price, y:i.sales};
+        }),
+        backgroundColor: color+'80',
+        borderColor: color,
+        pointRadius: 5
+      };
+    })
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { title: { display: true, text: '价格 vs 销量分布' } },
+    scales: {
+      x: { title: { display: true, text: '价格（元）' } },
+      y: { title: { display: true, text: '销量' }, type: 'logarithmic' }
+    }
+  }
+});
+</script>
+</body>
+</html>
